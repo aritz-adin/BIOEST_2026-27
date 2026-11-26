@@ -1,34 +1,52 @@
-#####################################################################################
-## DESCRIPCIÓN:                                                                    ##
-## Función de cálculo de la tasa incremental y odds ratio para el modelo logístico ##
-#####################################################################################
 
-tasa.incremental<-function(modelo,x1,x2,decimales=2,return=FALSE){
-  incre <- abs(x1-x2)
-  P1 <- data.frame(a=x1); names(P1) <- names(modelo$coeff[2])
-  P2 <- data.frame(a=x2); names(P2) <- names(modelo$coeff[2])
-
-  P1.pred <- predict(modelo,P1,type="response") 
-  P2.pred <- predict(modelo,P2,type="response")
-
-  # Tasa incremental de cambio
-  tasa <- incre*modelo$coef[2]*P1.pred*(1-P1.pred)
-
-  # Calculo de los odds ratio
-  P1.odds <- P1.pred/(1-P1.pred)
-  P2.odds <- P2.pred/(1-P2.pred)
-  OR <- P2.odds/P1.odds
- 
-  # Salidas
-  cat("Argumentos de entrada:\n")
-  cat(sprintf("  x1=%g; x2=%g; incremento=%g",x1,x2,incre),"\n\n")
-  cat("Probabilidades estimadas:\n")
-  cat(sprintf("  pi.x1=%g; pi.x2=%g; tasa incremental=%g",round(P1.pred,decimales),round(P2.pred,decimales),round(tasa,decimales)),"\n\n")
-  cat("Odds estimados:\n")
-  cat(sprintf(" odds.x1=%g; odds.x2=%g; OR(odds.x2/odds.x1)=%g",round(P1.odds,decimales),round(P2.odds,decimales),round(OR,decimales)),"\n\n")
+# Tasa incremental para el modelo logístico con un predictor (p. ej. presión arterial)
+# objeto: ajuste glm (e.g. heart.glm2); x1, x2: valores del predictor a comparar
+tasa.incremental <- function(objeto, x1, x2, decimales = 2) {
   
-  resultado <- c("pi.x1"=round(P1.pred,decimales), "pi.x2"=round(P2.pred,decimales), "tasa.inc"=round(tasa,decimales),
-                 "odds.x1"=round(P1.odds,decimales), "odds.x2"=round(P2.odds,decimales), "tasa.inc.odds"=round(OR,decimales))
+  coefs    <- coef(objeto)
+  variable <- names(coefs)[2]
+  beta1    <- unname(coefs[2])
+  incre    <- abs(x1 - x2)
   
-  if(return)  return(resultado)
+  # Predicciones en x1 y x2 (una sola llamada a predict)
+  nuevos <- setNames(data.frame(c(x1, x2)), variable)
+  p      <- unname(predict(objeto, nuevos, type = "response"))
+  p1 <- p[1]
+  p2 <- p[2]
+  
+  # Odds en x1 y x2
+  odds1 <- p1 / (1 - p1)
+  odds2 <- p2 / (1 - p2)
+  
+  # Tasa incremental de cambio de la probabilidad (aproximación lineal en x1)
+  tasa.p <- beta1 * p1 * (1 - p1) * incre
+  
+  res1 <- data.frame(
+    Valor = c(p1, p2, tasa.p),
+    row.names = c(
+      paste0("Prob. de exito en ", variable, " = ", x1),
+      paste0("Prob. de exito en ", variable, " = ", x2),
+      "Tasa incremental de cambio")
+  )
+  
+  # Tasa de crecimiento de los odds de x1 a x2
+  tasa.odds <- odds2 / odds1
+  
+  res2 <- data.frame(
+    Valor = c(odds1, odds2, tasa.odds),
+    row.names = c(
+      paste0("Odds en ", variable, " = ", x1),
+      paste0("Odds en ", variable, " = ", x2),
+      "Odds Ratio (odds x2 / odds x1)")
+  )
+  
+  # Salida por pantalla
+  cat("\nVariable:", variable, "\n")
+  cat("x1 =", x1, "| x2 =", x2, "| incremento =", incre, "\n\n")
+  print(round(res1, decimales))
+  cat("\n")
+  print(round(res2, decimales))
+  cat("\n")
+  
+  #invisible(res1)
 }
