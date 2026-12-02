@@ -181,8 +181,8 @@ datos |> fisher.test(conf.level=0.9)
 
 ### c) Estima e interpreta el odds de infección en los dos grupos.
 
-### d) Estima e interpreta el odds ratio. Proporciona un intervalo de confianza para el odds ratio ($\alpha=0.95$) y explica qué concluyes.
+### d) Estima e interpreta el odds ratio. Proporciona un intervalo de confianza para el odds ratio ($1-\alpha=0.95$) y explica qué concluyes.
 
-### e) Utiliza el test exacto de Fisher para decidir si existe asociación entre la administración de profilaxis antibiótica y la aparición de infección de la herida quirúrgica.
+### e) Utiliza el test exacto de Fisher ($\alpha=0.05$) para decidir si existe asociación entre la administración de profilaxis antibiótica y la aparición de infección de la herida quirúrgica.
 
-### f) Utiliza el test de la Chi-cuadrado para contrastar la independencia entre ambas variables. Interpreta el resultado.
+### f) Utiliza el test de la Chi-cuadrado ($\alpha=0.05$) para contrastar la independencia entre ambas variables. Interpreta el resultado.

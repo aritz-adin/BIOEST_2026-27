@@ -9,7 +9,7 @@ format:
     css: styles.css
 ---
 
-```{r setup, include=FALSE}
+```{r setup, include=TRUE}
 knitr::opts_chunk$set(echo = TRUE)
 options(width=1000)
 ```
@@ -18,9 +18,9 @@ options(width=1000)
 
 Para estudiar la posible relación entre el número de satélites (cangrejos macho a su alrededor) y la anchura del caparazón de los cangrejos hembra tipo herradura, se realizó un experimento con 8 cangrejos hembra a los que se midió:
 
--   la anchura de los caparazones ($x$), medida en cm.
--   el número total de cangrejos macho que se utilizaron en el experimento para cada hembra ($n$).
--   el número de satélites o cangrejos macho que se situaron alrededor de cada hembra.
+- la anchura de los caparazones ($x$), medida en cm.
+- el número total de cangrejos macho que se utilizaron en el experimento para cada hembra ($n$).
+- el número de satélites o cangrejos macho que se situaron alrededor de cada hembra.
 
 El objetivo es modelizar la proporción de satélites en función de la anchura del caparazón. Los datos se recogen en la siguiente tabla:
 
@@ -46,7 +46,7 @@ library(ggplot2)
 
 ### 1. Introduce los datos en R mediante la función `data.frame`.
 
-```{r include=FALSE}
+```{r include=TRUE}
 cangrejos <- data.frame(anchura=c(23.25,23.75,24.75,25.75,26.75,27.75,28.75,29.75),
                         satelites=c(5,4,17,21,15,20,15,14),
                         total=c(14,14,28,39,22,24,18,14))
@@ -55,7 +55,7 @@ print(cangrejos)
 
 ### 2. Define una nueva variable llamada `prop` que indique la proporción de satélites para cada anchura.
 
-```{r include=FALSE}
+```{r include=TRUE}
 cangrejos <- cangrejos |> 
   mutate(prop=satelites/total)
 
@@ -64,32 +64,35 @@ print(cangrejos)
 
 ### 3. Ajusta el modelo probabilistico lineal $$\pi(x)=\alpha + \beta x$$ donde $y$ corresponde a la variable `prop` y $x$ corresponde a la variable `anchura`
 
-```{r include=FALSE}
+```{r include=TRUE}
 modelo1 <- lm(prop~anchura, weights=total, data=cangrejos)
 summary(modelo1)
 ```
 
--   **¿Cuáles son las estimaciones de los coeficientes? ¿Son estadísticamente significativos?**
+- **¿Cuáles son las estimaciones de los coeficientes? ¿Son estadísticamente significativos?**
 
-    <!-- Las estimaciones de los coeficientes del modelo son: $\hat{\alpha}=`r round(as.numeric(modelo1$coefficients[1]),3)`$ y $\hat{\beta}=`r round(as.numeric(modelo1$coefficients[2]),3)`$ -->
+  Las estimaciones de los coeficientes del modelo son: $\hat{\alpha}=`r round(as.numeric(modelo1$coefficients[1]),3)`$ y $\hat{\beta}=`r round(as.numeric(modelo1$coefficients[2]),3)`$
 
-    <!-- Ambos coeficientes son estadísticamente significativos, ya que los p-valores son pequeños. -->
+  Ambos coeficientes son estadísticamente significativos, ya que los p-valores son pequeños.
+  
+  **Interpretación de $\beta_1=0.0975$**: Por cada cm que aumenta la anchura del caparazón de la cangreja, se espera que la proporción de satélites aumente en 0.0975 (un 9.75\%).
 
--   **¿Cuál es el coeficiente de determinación? Explica su significado.**
 
-    <!-- $R^2_\mbox{adjusted}=`r round(summary(modelo1)$adj.r.squared,4)`$. Es decir, el `r 100*round(summary(modelo1)$adj.r.squared,4)`% de la variabilidad total es explicada por el modelo de regresión (variable`anchura). -->
+- **¿Cuál es el coeficiente de determinación? Explica su significado.**
 
--   **¿El modelo ajustado es estadísticamente significativo?**
+  $R^2_\mbox{adjusted}=`r round(summary(modelo1)$adj.r.squared,4)`$. Es decir, el `r 100*round(summary(modelo1)$adj.r.squared,4)`% de la variabilidad total es explicada por el modelo de regresión (variable `anchura`).
 
-```{r, include=FALSE}
-anova(modelo1)
-```
+<!-- - **¿El modelo ajustado es estadísticamente significativo?** -->
+
+<!-- ```{r, include=TRUE} -->
+<!-- anova(modelo1) -->
+<!-- ``` -->
 
 <!-- Sí, el modelo es estadísticamente significativo. La función `anova()` presenta el análisis de la varianza con la descomposición de la variabilidad total en sus fuentes de variación y nos indica que la variable `anchura` es estadísticamente significativa. -->
 
 ### 4. ¿Cuáles son las predicciones de la proporción de satélites para cada valor de la anchura observada? ¿Y el número esperado de satélites por hembra?
 
-```{r, include=FALSE}
+```{r, include=TRUE}
 cangrejos |> 
   mutate(prop.pred = modelo1 |> fitted(),
          satelite.pred = prop.pred*total)
@@ -97,17 +100,12 @@ cangrejos |>
 
 ### 5. Representa gráficamente las proporciones observadas y las predicciones lineales de las proporciones de satélites por cada anchura del caparazón.
 
-```{r, include=FALSE}
+```{r, include=TRUE}
 cangrejos |> 
-  ggplot(aes(x=anchura, y=prop)) + 
-  geom_point() +
-  geom_hline(yintercept=c(0,1), linetype=2) + 
-  xlab("Anchura (cm)") + 
-  ylab("Proportion") +
-  ggtitle("Modelo probabilistico lineal") + 
-  geom_abline(intercept=coef(modelo1)[1],
-              slope=coef(modelo1)[2],
-              colour="green")
+  select(anchura, prop) |> 
+  plot()
+
+abline(modelo1, col="red")
 ```
 
 ### 6. Ajusta el modelo de regresión logística $$\mbox{logit}[\pi(x)] = \log \left(\frac{\pi(x)}{1-\pi(x)} \right) = \alpha + \beta x$$ donde $\pi$ corresponde a la variable `prop`, y $x$ a la variable `anchura`.
@@ -117,48 +115,57 @@ modelo2 <- glm(prop~anchura, weights=total, family=binomial, data=cangrejos)
 summary(modelo2)
 ```
 
--   **¿Cuáles son las estimaciones de los coeficientes? ¿Son estadísticamente significativos?**
+- **¿Cuáles son las estimaciones de los coeficientes? ¿Son estadísticamente significativos?**
 
-    <!-- Las estimaciones de los coeficientes del modelo son: $\hat{\alpha}=`r round(as.numeric(modelo2$coefficients[1]),3)`$ y $\hat{\beta}=`r round(as.numeric(modelo2$coefficients[2]),3)`$ -->
+  <!-- Las estimaciones de los coeficientes del modelo son: $\hat{\alpha}=`r round(as.numeric(modelo2$coefficients[1]),3)`$ y $\hat{\beta}=`r round(as.numeric(modelo2$coefficients[2]),3)`$ -->
 
-    <!-- Ambos coeficientes son estadísticamente significativos, ya que los p-valores son pequeños. -->
+  <!-- Ambos coeficientes son estadísticamente significativos, ya que los p-valores son pequeños. -->
 
-    <!-- Obtenemos la misma conclusión si interpretamos los intervalos de confianza de los parámetros del modelo: -->
+  <!-- Obtenemos la misma conclusión si interpretamos los intervalos de confianza de los parámetros del modelo: -->
 
-```{r, include=FALSE}
+```{r, include=TRUE}
 modelo2 |> confint()
 ```
 
--   **¿El modelo ajustado es estadísticamente significativo?**
+- **¿El modelo ajustado es estadísticamente significativo?**
 
 <!-- Para ello realizamos el test de la deviance: -->
+
 <!-- ```{r, include=TRUE} -->
+
 <!-- modelo2 |> anova(test="Chi") -->
 
 <!-- # o equivalentemente -->
-<!-- modelo.null <- glm(prop~1, weights=total, family=binomial, data=cangrejos) -->
-<!-- anova(modelo.null, modelo2) -->
-<!-- ``` -->
-<!-- Por lo tanto, podemos concluir que el ajuste del modelo que incluye la variable `anchura` es significativamente mejor que el modelo que solamente incluye un intercept. -->
 
+<!-- modelo.null <- glm(prop~1, weights=total, family=binomial, data=cangrejos) -->
+
+<!-- anova(modelo.null, modelo2) -->
+
+<!-- ``` -->
+
+<!-- Por lo tanto, podemos concluir que el ajuste del modelo que incluye la variable `anchura` es significativamente mejor que el modelo que solamente incluye un intercept. -->
 
 ### 7. ¿Cuánto crece el odds estimado (*odds ratio*) por cada cm de aumento del caparazón? Proporciona un intervalo de confianza al 95%.
 
 <!-- Cuando la anchura del caparazón aumenta en 1 cm, el odds ratio ($OR=e^\beta$) es de -->
 
 <!-- ```{r, include=TRUE} -->
+
 <!-- coef(modelo2)[2] |> exp() -->
+
 <!-- ``` -->
+
 <!-- Es decir, por cada incremento de 1 cm en la anchura del caparazón el odds estimado crece aproximadamente un `r round(exp(coef(modelo2)[2])-1,2)*100`%. -->
 
 <!-- Para calcular un intervalo de confianza al 95% de $e^\beta$, debemos exponenciar los límites inferior y superior del IC para el parámetro $\beta$. -->
 
-<!-- ```{r, include=FALSE, message=TRUE} -->
+<!-- ```{r, include=TRUE, message=TRUE} -->
+
 <!-- confint(modelo2)["anchura",] |> exp() -->
+
 <!-- ``` -->
 
 <!-- Es decir, con un nivel de confianza del 95%, por cada incremento de 1 cm en la anchura del caparazón el odds crece entre 1.36 y 2.05 veces (o lo que es lo mismo, crece entre un 35% y un 105%). -->
-
 
 ### 8. ¿Cuáles son las predicciones de la proporción de satélites para cada valor de la anchura observada?¿Y el número esperado de satélites por hembra?
 
@@ -184,6 +191,7 @@ cangrejos |>
             aes(x=anchura, y=prop.pred),
             colour="red")
 ```
+
 ### 10. ¿Cuál es la tasa incremental de cambio a los 26 cm? ¿Qué significa?
 
 <!-- La tasa incremental de cambio en un punto $x$ se calcula como $$\hat{\beta}*\hat{\pi}(x)*(1-\hat{\pi}(x))$$ -->
@@ -243,20 +251,31 @@ newdata |>
 <!-- Para estudiar cómo afecta una determinada droga sobre una especie de insectos, se realizó un experimento con 8 grupos de insectos a los que se les administró distintas dosis de dicha droga y se les midió: -->
 
 <!-- * la dosis administrada a cada grupo de insectos ($x$) -->
+
 <!-- * el número total de insectos por grupo ($n$) -->
+
 <!-- * el número de insectos muertos en cada grupo tras 5 horas de exposición a la droga -->
 
 <!-- El objetivo es modelizar la proporción de insectos muertos en función de la dosis administrada. Los datos se recogen en la siguiente tabla: -->
 
 <!-- | **Dosis** | **Insectos muertos** | **Total insectos** | -->
+
 <!-- |:---------:|:--------------------:|:------------------:| -->
+
 <!-- |  169.1    |       6              |         59         | -->
+
 <!-- |  172.4    |      13              |         60         | -->
+
 <!-- |  175.5    |      18              |         62         | -->
+
 <!-- |  178.4    |      28              |         56         | -->
+
 <!-- |  181.1    |      52              |         63         | -->
+
 <!-- |  183.7    |      53              |         59         | -->
+
 <!-- |  186.1    |      61              |         62         | -->
+
 <!-- |  188.3    |      60              |         60         | -->
 
 <!-- Responde a las siguientes preguntas: -->
@@ -273,12 +292,9 @@ newdata |>
 
 <!-- * **¿El modelo ajustado es estadísticamente significativo?** -->
 
-
 <!-- ### 2.4. ¿Cuáles son las predicciones de la proporción de insectos muertos para cada dosis? ¿Y el número esperado de insectos muertos por dosis? -->
 
-
 <!-- ### 2.5. Representa gráficamente las proporciones observadas y las predicciones lineales de las proporciones de insectos muertos para cada valor de la dosis administrada. -->
-
 
 <!-- ### 2.6. Ajusta el modelo de regresión logística $$\mbox{logit}[\pi(x)] = \log \left(\frac{\pi(x)}{1-\pi(x)} \right) = \alpha + \beta x$$ donde $\pi$ corresponde a la variable `prop`, y $x$ a la variable `dosis`. -->
 
@@ -286,17 +302,12 @@ newdata |>
 
 <!-- * **¿El modelo ajustado es estadísticamente significativo?** -->
 
-
 <!-- ### 2.7. ¿Cuál es la tasa incremental de cambio para una dosis de 170? ¿Qué significa? -->
-
 
 <!-- ### 2.8. ¿Cuánto crece el odds estimado al aumentar la dosis del primer valor 169.1 al segundo valor 172.4? -->
 
-
 <!-- ### 2.9. ¿Cuáles son las predicciones de la proporción de insectos muertos para cada valor de la dosis administrada? -->
 
-
 <!-- ### 2.10. Representa gráficamente las proporciones observadas y las predicciones lineales y logísticas de las proporciones de insectos muertos para cada valor de la dosis administrada. -->
-
 
 <!-- ### 2.11. Calcula la probabilidad estimada de que un insecto fallezca con una dosis de 185 unidades y su intervalo de confianza al 95\% . -->
