@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -14,13 +14,10 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -79,10 +76,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,7 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -266,10 +263,6 @@ window.Quarto = {
 </header>
 
 
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">echo =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">width=</span><span class="dv">1000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <section id="regresión-logística" class="level2">
 <h2 class="anchored" data-anchor-id="regresión-logística">1. Regresión Logística</h2>
 <p>Para estudiar la posible relación entre el número de satélites (cangrejos macho a su alrededor) y la anchura del caparazón de los cangrejos hembra tipo herradura, se realizó un experimento con 8 cangrejos hembra a los que se midió:</p>
@@ -334,17 +327,17 @@ window.Quarto = {
 <section id="en-primer-lugar-cargamos-los-paquetes-necesarios" class="level3">
 <h3 class="anchored" data-anchor-id="en-primer-lugar-cargamos-los-paquetes-necesarios">En primer lugar, cargamos los paquetes necesarios:</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="introduce-los-datos-en-r-mediante-la-función-data.frame." class="level3">
 <h3 class="anchored" data-anchor-id="introduce-los-datos-en-r-mediante-la-función-data.frame.">1. Introduce los datos en R mediante la función <code>data.frame</code>.</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>cangrejos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">anchura=</span><span class="fu">c</span>(<span class="fl">23.25</span>,<span class="fl">23.75</span>,<span class="fl">24.75</span>,<span class="fl">25.75</span>,<span class="fl">26.75</span>,<span class="fl">27.75</span>,<span class="fl">28.75</span>,<span class="fl">29.75</span>),</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                        <span class="at">satelites=</span><span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">4</span>,<span class="dv">17</span>,<span class="dv">21</span>,<span class="dv">15</span>,<span class="dv">20</span>,<span class="dv">15</span>,<span class="dv">14</span>),</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">total=</span><span class="fu">c</span>(<span class="dv">14</span>,<span class="dv">14</span>,<span class="dv">28</span>,<span class="dv">39</span>,<span class="dv">22</span>,<span class="dv">24</span>,<span class="dv">18</span>,<span class="dv">14</span>))</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(cangrejos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cangrejos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">anchura=</span><span class="fu">c</span>(<span class="fl">23.25</span>,<span class="fl">23.75</span>,<span class="fl">24.75</span>,<span class="fl">25.75</span>,<span class="fl">26.75</span>,<span class="fl">27.75</span>,<span class="fl">28.75</span>,<span class="fl">29.75</span>),</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                        <span class="at">satelites=</span><span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">4</span>,<span class="dv">17</span>,<span class="dv">21</span>,<span class="dv">15</span>,<span class="dv">20</span>,<span class="dv">15</span>,<span class="dv">14</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">total=</span><span class="fu">c</span>(<span class="dv">14</span>,<span class="dv">14</span>,<span class="dv">28</span>,<span class="dv">39</span>,<span class="dv">22</span>,<span class="dv">24</span>,<span class="dv">18</span>,<span class="dv">14</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(cangrejos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  anchura satelites total
 1   23.25         5    14
@@ -361,10 +354,10 @@ window.Quarto = {
 <section id="define-una-nueva-variable-llamada-prop-que-indique-la-proporción-de-satélites-para-cada-anchura." class="level3">
 <h3 class="anchored" data-anchor-id="define-una-nueva-variable-llamada-prop-que-indique-la-proporción-de-satélites-para-cada-anchura.">2. Define una nueva variable llamada <code>prop</code> que indique la proporción de satélites para cada anchura.</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cangrejos <span class="ot">&lt;-</span> cangrejos <span class="sc">|&gt;</span> </span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prop=</span>satelites<span class="sc">/</span>total)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(cangrejos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cangrejos <span class="ot">&lt;-</span> cangrejos <span class="sc">|&gt;</span> </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prop=</span>satelites<span class="sc">/</span>total)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(cangrejos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  anchura satelites total      prop
 1   23.25         5    14 0.3571429
@@ -381,8 +374,8 @@ window.Quarto = {
 <section id="ajusta-el-modelo-probabilistico-lineal-pixalpha-beta-x-donde-y-corresponde-a-la-variable-prop-y-x-corresponde-a-la-variable-anchura" class="level3">
 <h3 class="anchored" data-anchor-id="ajusta-el-modelo-probabilistico-lineal-pixalpha-beta-x-donde-y-corresponde-a-la-variable-prop-y-x-corresponde-a-la-variable-anchura">3. Ajusta el modelo probabilistico lineal <span class="math display">\[\pi(x)=\alpha + \beta x\]</span> donde <span class="math inline">\(y\)</span> corresponde a la variable <code>prop</code> y <span class="math inline">\(x\)</span> corresponde a la variable <code>anchura</code></h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>modelo1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(prop<span class="sc">~</span>anchura, <span class="at">weights=</span>total, <span class="at">data=</span>cangrejos)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>modelo1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(prop<span class="sc">~</span>anchura, <span class="at">weights=</span>total, <span class="at">data=</span>cangrejos)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -421,9 +414,9 @@ F-statistic: 48.15 on 1 and 6 DF,  p-value: 0.0004442</code></pre>
 <section id="cuáles-son-las-predicciones-de-la-proporción-de-satélites-para-cada-valor-de-la-anchura-observada-y-el-número-esperado-de-satélites-por-hembra" class="level3">
 <h3 class="anchored" data-anchor-id="cuáles-son-las-predicciones-de-la-proporción-de-satélites-para-cada-valor-de-la-anchura-observada-y-el-número-esperado-de-satélites-por-hembra">4. ¿Cuáles son las predicciones de la proporción de satélites para cada valor de la anchura observada? ¿Y el número esperado de satélites por hembra?</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cangrejos <span class="sc">|&gt;</span> </span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prop.pred =</span> modelo1 <span class="sc">|&gt;</span> <span class="fu">fitted</span>(),</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">satelite.pred =</span> prop.pred<span class="sc">*</span>total)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cangrejos <span class="sc">|&gt;</span> </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prop.pred =</span> modelo1 <span class="sc">|&gt;</span> <span class="fu">fitted</span>(),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>         <span class="at">satelite.pred =</span> prop.pred<span class="sc">*</span>total)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  anchura satelites total      prop prop.pred satelite.pred
 1   23.25         5    14 0.3571429 0.3477150      4.868011
@@ -440,11 +433,11 @@ F-statistic: 48.15 on 1 and 6 DF,  p-value: 0.0004442</code></pre>
 <section id="representa-gráficamente-las-proporciones-observadas-y-las-predicciones-lineales-de-las-proporciones-de-satélites-por-cada-anchura-del-caparazón." class="level3">
 <h3 class="anchored" data-anchor-id="representa-gráficamente-las-proporciones-observadas-y-las-predicciones-lineales-de-las-proporciones-de-satélites-por-cada-anchura-del-caparazón.">5. Representa gráficamente las proporciones observadas y las predicciones lineales de las proporciones de satélites por cada anchura del caparazón.</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cangrejos <span class="sc">|&gt;</span> </span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(anchura, prop) <span class="sc">|&gt;</span> </span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>()</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(modelo1, <span class="at">col=</span><span class="st">"red"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cangrejos <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(anchura, prop) <span class="sc">|&gt;</span> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>()</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(modelo1, <span class="at">col=</span><span class="st">"red"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -461,28 +454,8 @@ F-statistic: 48.15 on 1 and 6 DF,  p-value: 0.0004442</code></pre>
 <!-- Las estimaciones de los coeficientes del modelo son: $\hat{\alpha}=-12.33$ y $\hat{\beta}=0.496$ -->
 <!-- Ambos coeficientes son estadísticamente significativos, ya que los p-valores son pequeños. -->
 <!-- Obtenemos la misma conclusión si interpretamos los intervalos de confianza de los parámetros del modelo: --></li>
+<li><p><strong>¿El modelo ajustado es estadísticamente significativo?</strong></p></li>
 </ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>modelo2 <span class="sc">|&gt;</span> <span class="fu">confint</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Waiting for profiling to be done...</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                  2.5 %     97.5 %
-(Intercept) -17.8763075 -7.2862262
-anchura       0.3018197  0.7118486</code></pre>
-</div>
-</div>
-<ul>
-<li><strong>¿El modelo ajustado es estadísticamente significativo?</strong></li>
-</ul>
-<!-- Para ello realizamos el test de la deviance: -->
-<!-- ```{r, include=TRUE} -->
-<!-- modelo2 |> anova(test="Chi") -->
-<!-- # o equivalentemente -->
-<!-- modelo.null <- glm(prop~1, weights=total, family=binomial, data=cangrejos) -->
-<!-- anova(modelo.null, modelo2) -->
-<!-- ``` -->
 <!-- Por lo tanto, podemos concluir que el ajuste del modelo que incluye la variable `anchura` es significativamente mejor que el modelo que solamente incluye un intercept. -->
 </section>
 <section id="cuánto-crece-el-odds-estimado-odds-ratio-por-cada-cm-de-aumento-del-caparazón-proporciona-un-intervalo-de-confianza-al-95." class="level3">
@@ -508,7 +481,6 @@ anchura       0.3018197  0.7118486</code></pre>
 <h3 class="anchored" data-anchor-id="cuál-es-la-tasa-incremental-de-cambio-a-los-26-cm-qué-significa">10. ¿Cuál es la tasa incremental de cambio a los 26 cm? ¿Qué significa?</h3>
 <!-- La tasa incremental de cambio en un punto $x$ se calcula como $$\hat{\beta}*\hat{\pi}(x)*(1-\hat{\pi}(x))$$ -->
 <!-- Para una anchura de $x=26$ cm su valor es: -->
-<!-- También se puede calcular mediante la función `tasa.incremental()` -->
 <!-- **Interpretación:** Cuando la anchura del caparazón aumenta de 26 a 27 cm, la proporción de satélites por hembra aumenta en 0.1143. -->
 </section>
 <section id="cuál-es-la-tasa-incremental-de-cambio-de-probabilidad-para-pasar-de-23-a-24-cm-en-la-anchura-del-caparazón-y-de-25-a-26-cm-qué-significan" class="level3">

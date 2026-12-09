@@ -9,7 +9,7 @@ format:
     css: styles.css
 ---
 
-```{r setup, include=TRUE}
+```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 options(width=1000)
 ```
@@ -123,25 +123,18 @@ summary(modelo2)
 
   <!-- Obtenemos la misma conclusión si interpretamos los intervalos de confianza de los parámetros del modelo: -->
 
-```{r, include=TRUE}
+```{r, include=FALSE}
 modelo2 |> confint()
 ```
 
 - **¿El modelo ajustado es estadísticamente significativo?**
 
-<!-- Para ello realizamos el test de la deviance: -->
+```{r, include=FALSE}
+modelo.null <- glm(prop ~ 1, weights=total, family=binomial, data=cangrejos)
 
-<!-- ```{r, include=TRUE} -->
-
-<!-- modelo2 |> anova(test="Chi") -->
-
-<!-- # o equivalentemente -->
-
-<!-- modelo.null <- glm(prop~1, weights=total, family=binomial, data=cangrejos) -->
-
-<!-- anova(modelo.null, modelo2) -->
-
-<!-- ``` -->
+# Test de la deviance #
+anova(modelo.null, modelo2)
+```
 
 <!-- Por lo tanto, podemos concluir que el ajuste del modelo que incluye la variable `anchura` es significativamente mejor que el modelo que solamente incluye un intercept. -->
 
@@ -199,22 +192,12 @@ cangrejos |>
 <!-- Para una anchura de $x=26$ cm su valor es: -->
 
 ```{r, include=FALSE}
-beta <- coef(modelo2)[2]
-hat.prop <- modelo2 |>
-  predict(newdata=data.frame(anchura=26), type="response")
-
-beta*hat.prop*(1-hat.prop)
-```
-
-<!-- También se puede calcular mediante la función `tasa.incremental()` -->
-
-```{r, include=FALSE}
 source("tasa.incremental.R")
 modelo2 |>
   tasa.incremental(26, 27, decimales=4)
 ```
 
-<!-- **Interpretación:** Cuando la anchura del caparazón aumenta de 26 a 27 cm, la proporción de satélites por hembra aumenta en `r round(beta*hat.prop*(1-hat.prop),4)`. -->
+<!-- **Interpretación:** Cuando la anchura del caparazón aumenta de 26 a 27 cm, la proporción de satélites por hembra aumenta en 0.1143. -->
 
 ### 11. ¿Cuál es la tasa incremental de cambio de probabilidad para pasar de 23 a 24 cm en la anchura del caparazón? ¿Y de 25 a 26 cm? ¿Qué significan?
 
