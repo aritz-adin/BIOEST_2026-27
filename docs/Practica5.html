@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -75,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -108,7 +111,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -228,9 +231,9 @@ window.Quarto = {
   <li><a href="#a-calcula-e-interpreta-un-intervalo-de-confianza-al-95-para-la-diferencia-de-proporciones-de-infecciones-entre-el-grupo-que-no-recibió-profilaxis-y-el-grupo-que-sí-la-recibió." id="toc-a-calcula-e-interpreta-un-intervalo-de-confianza-al-95-para-la-diferencia-de-proporciones-de-infecciones-entre-el-grupo-que-no-recibió-profilaxis-y-el-grupo-que-sí-la-recibió." class="nav-link" data-scroll-target="#a-calcula-e-interpreta-un-intervalo-de-confianza-al-95-para-la-diferencia-de-proporciones-de-infecciones-entre-el-grupo-que-no-recibió-profilaxis-y-el-grupo-que-sí-la-recibió.">a) Calcula e interpreta un intervalo de confianza al 95% para la diferencia de proporciones de infecciones entre el grupo que no recibió profilaxis y el grupo que sí la recibió.</a></li>
   <li><a href="#b-estima-e-interpreta-el-riesgo-relativo-de-infección-en-el-grupo-que-no-recibió-profilaxis-respecto-al-grupo-que-sí-la-recibió-y-proporciona-un-intervalo-de-confianza-al-95-para-dicho-riesgo." id="toc-b-estima-e-interpreta-el-riesgo-relativo-de-infección-en-el-grupo-que-no-recibió-profilaxis-respecto-al-grupo-que-sí-la-recibió-y-proporciona-un-intervalo-de-confianza-al-95-para-dicho-riesgo." class="nav-link" data-scroll-target="#b-estima-e-interpreta-el-riesgo-relativo-de-infección-en-el-grupo-que-no-recibió-profilaxis-respecto-al-grupo-que-sí-la-recibió-y-proporciona-un-intervalo-de-confianza-al-95-para-dicho-riesgo.">b) Estima e interpreta el riesgo relativo de infección en el grupo que no recibió profilaxis respecto al grupo que sí la recibió y proporciona un intervalo de confianza al 95% para dicho riesgo.</a></li>
   <li><a href="#c-estima-e-interpreta-el-odds-de-infección-en-los-dos-grupos." id="toc-c-estima-e-interpreta-el-odds-de-infección-en-los-dos-grupos." class="nav-link" data-scroll-target="#c-estima-e-interpreta-el-odds-de-infección-en-los-dos-grupos.">c) Estima e interpreta el odds de infección en los dos grupos.</a></li>
-  <li><a href="#d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-alpha0.95-y-explica-qué-concluyes." id="toc-d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-alpha0.95-y-explica-qué-concluyes." class="nav-link" data-scroll-target="#d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-alpha0.95-y-explica-qué-concluyes.">d) Estima e interpreta el odds ratio. Proporciona un intervalo de confianza para el odds ratio (<span class="math inline">\(\alpha=0.95\)</span>) y explica qué concluyes.</a></li>
-  <li><a href="#e-utiliza-el-test-exacto-de-fisher-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica." id="toc-e-utiliza-el-test-exacto-de-fisher-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica." class="nav-link" data-scroll-target="#e-utiliza-el-test-exacto-de-fisher-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica.">e) Utiliza el test exacto de Fisher para decidir si existe asociación entre la administración de profilaxis antibiótica y la aparición de infección de la herida quirúrgica.</a></li>
-  <li><a href="#f-utiliza-el-test-de-la-chi-cuadrado-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado." id="toc-f-utiliza-el-test-de-la-chi-cuadrado-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado." class="nav-link" data-scroll-target="#f-utiliza-el-test-de-la-chi-cuadrado-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado.">f) Utiliza el test de la Chi-cuadrado para contrastar la independencia entre ambas variables. Interpreta el resultado.</a></li>
+  <li><a href="#d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-1-alpha0.95-y-explica-qué-concluyes." id="toc-d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-1-alpha0.95-y-explica-qué-concluyes." class="nav-link" data-scroll-target="#d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-1-alpha0.95-y-explica-qué-concluyes.">d) Estima e interpreta el odds ratio. Proporciona un intervalo de confianza para el odds ratio (<span class="math inline">\(1-\alpha=0.95\)</span>) y explica qué concluyes.</a></li>
+  <li><a href="#e-utiliza-el-test-exacto-de-fisher-alpha0.05-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica." id="toc-e-utiliza-el-test-exacto-de-fisher-alpha0.05-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica." class="nav-link" data-scroll-target="#e-utiliza-el-test-exacto-de-fisher-alpha0.05-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica.">e) Utiliza el test exacto de Fisher (<span class="math inline">\(\alpha=0.05\)</span>) para decidir si existe asociación entre la administración de profilaxis antibiótica y la aparición de infección de la herida quirúrgica.</a></li>
+  <li><a href="#f-utiliza-el-test-de-la-chi-cuadrado-alpha0.05-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado." id="toc-f-utiliza-el-test-de-la-chi-cuadrado-alpha0.05-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado." class="nav-link" data-scroll-target="#f-utiliza-el-test-de-la-chi-cuadrado-alpha0.05-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado.">f) Utiliza el test de la Chi-cuadrado (<span class="math inline">\(\alpha=0.05\)</span>) para contrastar la independencia entre ambas variables. Interpreta el resultado.</a></li>
   </ul></li>
   </ul></li>
   </ul>
@@ -506,14 +509,14 @@ odds ratio
 <section id="c-estima-e-interpreta-el-odds-de-infección-en-los-dos-grupos." class="level3">
 <h3 class="anchored" data-anchor-id="c-estima-e-interpreta-el-odds-de-infección-en-los-dos-grupos.">c) Estima e interpreta el odds de infección en los dos grupos.</h3>
 </section>
-<section id="d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-alpha0.95-y-explica-qué-concluyes." class="level3">
-<h3 class="anchored" data-anchor-id="d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-alpha0.95-y-explica-qué-concluyes.">d) Estima e interpreta el odds ratio. Proporciona un intervalo de confianza para el odds ratio (<span class="math inline">\(\alpha=0.95\)</span>) y explica qué concluyes.</h3>
+<section id="d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-1-alpha0.95-y-explica-qué-concluyes." class="level3">
+<h3 class="anchored" data-anchor-id="d-estima-e-interpreta-el-odds-ratio.-proporciona-un-intervalo-de-confianza-para-el-odds-ratio-1-alpha0.95-y-explica-qué-concluyes.">d) Estima e interpreta el odds ratio. Proporciona un intervalo de confianza para el odds ratio (<span class="math inline">\(1-\alpha=0.95\)</span>) y explica qué concluyes.</h3>
 </section>
-<section id="e-utiliza-el-test-exacto-de-fisher-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica." class="level3">
-<h3 class="anchored" data-anchor-id="e-utiliza-el-test-exacto-de-fisher-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica.">e) Utiliza el test exacto de Fisher para decidir si existe asociación entre la administración de profilaxis antibiótica y la aparición de infección de la herida quirúrgica.</h3>
+<section id="e-utiliza-el-test-exacto-de-fisher-alpha0.05-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica." class="level3">
+<h3 class="anchored" data-anchor-id="e-utiliza-el-test-exacto-de-fisher-alpha0.05-para-decidir-si-existe-asociación-entre-la-administración-de-profilaxis-antibiótica-y-la-aparición-de-infección-de-la-herida-quirúrgica.">e) Utiliza el test exacto de Fisher (<span class="math inline">\(\alpha=0.05\)</span>) para decidir si existe asociación entre la administración de profilaxis antibiótica y la aparición de infección de la herida quirúrgica.</h3>
 </section>
-<section id="f-utiliza-el-test-de-la-chi-cuadrado-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado." class="level3">
-<h3 class="anchored" data-anchor-id="f-utiliza-el-test-de-la-chi-cuadrado-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado.">f) Utiliza el test de la Chi-cuadrado para contrastar la independencia entre ambas variables. Interpreta el resultado.</h3>
+<section id="f-utiliza-el-test-de-la-chi-cuadrado-alpha0.05-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado." class="level3">
+<h3 class="anchored" data-anchor-id="f-utiliza-el-test-de-la-chi-cuadrado-alpha0.05-para-contrastar-la-independencia-entre-ambas-variables.-interpreta-el-resultado.">f) Utiliza el test de la Chi-cuadrado (<span class="math inline">\(\alpha=0.05\)</span>) para contrastar la independencia entre ambas variables. Interpreta el resultado.</h3>
 
 
 </section>
