@@ -176,9 +176,8 @@ cangrejos |>
   xlab("Anchura (cm)") + 
   ylab("Proportion") +
   ggtitle("Modelo regresión logística") + 
-  geom_line(data=cangrejos.pred,
-            aes(x=anchura, y=prop.pred),
-            colour="red")
+  geom_line(aes(y=modelo2 |> fitted()),
+            colour="green")
 ```
 
 ### 10. ¿Cuál es la tasa incremental de cambio a los 26 cm? ¿Qué significa?

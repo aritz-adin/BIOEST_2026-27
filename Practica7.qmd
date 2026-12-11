@@ -206,7 +206,7 @@ survdiff(Surv(time,status)~extent, colon)
 <!-- survdiff(Surv(time,status)~grupo, colon)  -->
 <!-- ``` -->
 
-<!-- ## Para entregar -->
+<!-- ## EJERCICIOS A ENTREGAR -->
 
 <!-- Disponemos de 137 pacientes con cancer de pulmón. Los datos se encuentran en el fichero `VA` de la librería `MASS`. La variable respuesta es el tiempo de supervivencia en días. El fichero tiene las siguientes variables: -->
 

@@ -13,6 +13,9 @@ knitr::opts_chunk$set(echo = TRUE)
 
 data(EPIDURAL, package="PASWR2")
 EPIDURAL <- tibble::as_tibble(EPIDURAL)
+
+library(readr)
+klein <- read_table("klein.txt") |> dplyr::as_tibble()
 ```
 
 ## El paquete dplyr
@@ -139,37 +142,43 @@ diabetes |>
             q3=quantile(chol, 0.75))
 ```
 
-<!-- ## Recodificando variables: `mutate()` + `case_when()` -->
+## Recodificando variables: `mutate()` + `case_when()`
 
-<!-- En ocasiones, se desea clasificar los valores de una variable cuantitativa en diferentes intervalos, creando una nueva variable cualitativa. Para ello, se pueden utilizar las funciones `mutate()` y `case_when()`. -->
+En ocasiones, se desea clasificar los valores de una variable cuantitativa en diferentes intervalos, creando una nueva variable cualitativa. Para ello, se pueden combinar las funciones `mutate()` y `case_when()`.
 
-<!-- Por ejemplo, PENDIENTE -->
+Por ejemplo, en el fichero `klein` (*Tema 7: Análisis de supervivencia*) se quiere clasificar a los individuos en tres grupos según el valor de la variable `log.WBC`:
 
-<!-- * Normala: 95$m^2$ baino txikiagoa -->
+* bajo: valores por debajo o igual a 2.3
 
-<!-- * Handia: 95$m^2$ eta 150$m^2$ bitarteko tamaina -->
+* medio: valores en el intervalo $(2.3, 3]$
 
-<!-- * Oso handia: 150$m^2$ baino haundiagoa -->
+* alto: valores superiores a 3
 
-<!-- Además, para utilizar las categorías creadas en un orden determinado, es conveniente definirlas como un factor ordenado mediante la función `factor()`: -->
+Además, para utilizar las categorías creadas en un orden determinado, es conveniente definirlas como un factor ordenado mediante la función `factor()`:
 
-<!-- ```{r, eval=TRUE} -->
+```{r, eval=TRUE}
+klein |> 
+  mutate(grupo = case_when(log.WBC<=2.3 ~ "bajo",
+                           log.WBC>2.3 & log.WBC<=3 ~ "medio",
+                           log.WBC>3 ~ "alto")) |> 
+  mutate(grupo = factor(grupo, levels=c("bajo","medio","alto")))
+```
 
-<!-- ``` -->
+## Test de normalidad: `shapiro.test()`
 
-<!-- ## Test de normalidad: `shapiro.test()` -->
+La función `shapiro.test()` se utiliza para evaluar si una muestra sigue una distribución normal. Para ello, aplica el test de normalidad de Shapiro-Wilk.
 
-<!-- La función `shapiro.test()` se utiliza para evaluar si una muestra sigue una distribución normal. Para ello, aplica el test de normalidad de Shapiro-Wilk. -->
+Por ejemplo, para analizar la normalidad de la variable X = "Altura de las mujeres a las que se les aplicó la anestesia epidural (cm)":
 
-<!-- Por ejemplo, para analizar la normalidad de la variable X = "PENDIENTE": -->
+```{r, eval=TRUE}
+EPIDURAL |> 
+  pull(cm) |> 
+  shapiro.test()
 
-<!-- ```{r, eval=TRUE} -->
-
-<!-- # NOTA: Se puede utilizar directamente el operador `$` -->
-
-<!-- # shapiro.test(Datos$X) -->
-
-<!-- ``` -->
+# NOTA: Se puede utilizar directamente el operador `$`
+EPIDURAL$cm |> 
+  shapiro.test()
+```
 
 ## Análisis exploratorio de datos: `eda()`
 
